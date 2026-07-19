@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | LUMINA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <div class="logo"><a href="index.html">Ibad<span>.</span></a></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <div class="nav-icons">
+        <i class="fas fa-search"></i>
+        <a href="wishlist.html" class="icon-wrap"><i class="far fa-heart"></i><span class="count" id="wishlistCount">0</span></a>
+        <a href="cart.html" class="icon-wrap"><i class="fas fa-shopping-bag"></i><span class="count" id="cartCount">0</span></a>
+        <a href="profile.html"><i class="far fa-user"></i></a>
+        <span class="hamburger" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="container" style="margin-top:40px;">
+    <h2 class="section-title">Contact Us</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+      <form id="contactForm">
+        <input type="text" placeholder="Name" required style="width:100%;padding:14px;border-radius:30px;border:1px solid #ddd;margin-bottom:12px;">
+        <input type="email" placeholder="Email" required style="width:100%;padding:14px;border-radius:30px;border:1px solid #ddd;margin-bottom:12px;">
+        <input type="text" placeholder="Subject" style="width:100%;padding:14px;border-radius:30px;border:1px solid #ddd;margin-bottom:12px;">
+        <textarea placeholder="Message" rows="4" style="width:100%;padding:14px;border-radius:30px;border:1px solid #ddd;margin-bottom:12px;"></textarea>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+      <div>
+        <h3>Get in Touch</h3>
+        <p><i class="fas fa-map-marker-alt" style="color:#ff6b00;"></i> 123 Fashion Ave, New York, NY</p>
+        <p><i class="fas fa-phone" style="color:#ff6b00;"></i> +1 800 123 4567</p>
+        <p><i class="fas fa-envelope" style="color:#ff6b00;"></i> info@lumina.com</p>
+        <div style="margin-top:20px;background:#f0f0f0;height:200px;border-radius:30px;display:flex;align-items:center;justify-content:center;color:#999;">Google Map Placeholder</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><h4>Company</h4><a href="about.html">About</a><a href="#">Careers</a></div>
+      <div><h4>Shop</h4><a href="shop.html">Men</a><a href="shop.html">Women</a><a href="shop.html">Winter</a></div>
+      <div><h4>Help</h4><a href="contact.html">Contact</a><a href="#">Returns</a><a href="faq.html">FAQ</a></div>
+      <div><h4>Policies</h4><a href="#">Privacy</a><a href="#">Terms</a></div>
+      <div><h4>Follow</h4><i class="fab fa-instagram"></i> <i class="fab fa-facebook"></i> <i class="fab fa-twitter"></i></div>
+    </div>
+    <div class="container" style="text-align:center;margin-top:40px;font-size:0.9rem;">© 2026 LUMINA. All rights reserved.</div>
+  </footer>
+
+  <div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Message sent! We\'ll get back to you soon.');
+    });
+    updateCartUI();
+    updateWishlistUI();
+  </script>
+</body>
+</html>
