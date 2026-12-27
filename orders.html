@@ -1,65 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orders | LUMINA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My orders | LUMINA</title>
+<meta name="description" content="Your demo orders.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2315180f'/><path d='M10 6v20h13v-5h-7V6z' fill='%23ff5a1f'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <!-- ========== NAVBAR ========== -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <div class="logo"><a href="index.html">Ibad<span>.</span></a></div>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="shop.html">Shop</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-      </ul>
-      <div class="nav-icons">
-        <i class="fas fa-search"></i>
-        <a href="wishlist.html" class="icon-wrap"><i class="far fa-heart"></i><span class="count" id="wishlistCount">0</span></a>
-        <a href="cart.html" class="icon-wrap"><i class="fas fa-shopping-bag"></i><span class="count" id="cartCount">0</span></a>
-        <a href="profile.html"><i class="far fa-user"></i></a>
-        <span class="hamburger" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></span>
-      </div>
-    </div>
-  </header>
-
-  <!-- ========== ORDERS ========== -->
-  <section class="container" style="margin-top:40px;">
-    <h2 class="section-title">Order History</h2>
-    <div style="background:#f9f9f9;padding:24px;border-radius:30px;margin-bottom:16px;">
-      <p><strong>Order #1234</strong> - 2 items - $249.00 - <span style="color:#27ae60;">Delivered</span></p>
-      <p><strong>Order #1235</strong> - 1 item - $189.00 - <span style="color:#f39c12;">Shipped</span></p>
-      <p><strong>Order #1236</strong> - 3 items - $459.00 - <span style="color:#e74c3c;">Cancelled</span></p>
-    </div>
-  </section>
-
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div><h4>Company</h4><a href="about.html">About</a><a href="#">Careers</a></div>
-      <div><h4>Shop</h4><a href="shop.html">Men</a><a href="shop.html">Women</a><a href="shop.html">Winter</a></div>
-      <div><h4>Help</h4><a href="contact.html">Contact</a><a href="#">Returns</a><a href="faq.html">FAQ</a></div>
-      <div><h4>Policies</h4><a href="#">Privacy</a><a href="#">Terms</a></div>
-      <div><h4>Follow</h4><i class="fab fa-instagram"></i> <i class="fab fa-facebook"></i> <i class="fab fa-twitter"></i></div>
-    </div>
-    <div class="container" style="text-align:center;margin-top:40px;font-size:0.9rem;">© 2026 LUMINA. All rights reserved.</div>
-  </footer>
-
-  <div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></div>
-
-  <script src="script.js"></script>
-  <script>
-    updateCartUI();
-    updateWishlistUI();
-  </script>
+<body data-page="orders">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">LUMINA</a><nav aria-label="Main"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="faq.html">Questions</a><a href="contact.html">Contact</a><a href="profile.html">Account</a></nav><div class="icons"><a href="wishlist.html">Saved<b id="savedCount"></b></a><a href="cart.html">Bag<b id="cartCount"></b></a><button id="menu" aria-expanded="false">Menu</button></div></div></header>
+<main id="main">
+<section class="wrap section"><h1>My orders</h1><div id="orders" style="margin-top:2rem;max-width:46rem"></div></section>
+</main>
+<footer><div class="wrap"><div><p class="brand" style="color:#fff;margin-bottom:.8rem">LUMINA</p><p>A demo store designed and built by <a href="https://innoibad.github.io/">I Developer</a> in Karachi. Jackets and prices are samples, and no real order is placed. Photos from Unsplash.</p></div><nav aria-label="Footer"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="faq.html">Questions</a><a href="contact.html">Contact</a><a href="orders.html">My orders</a><a href="wishlist.html">Saved jackets</a></nav></div></footer>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
 </body>
 </html>

@@ -1,298 +1,106 @@
-// ===== SCRIPT.JS — Shared JavaScript =====
+// LUMINA demo store. Everything is kept in this browser; no order is really placed.
+const U = (id, w = 700) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
+// low/high: the temperatures (in °C) each jacket is comfortable in
+const P = [
+  [1,'Black biker','leather','Men',24500,8,18,'1551028719-00167b16eac5','Full-grain leather with a belted hem and heavy zips. Stiff on day one, yours by month two.'],
+  [2,'Rust bomber','bomber','Men',9800,15,24,'1591047139829-d91aecb6caea','A light shell with ribbed cuffs and one arm pocket. For evenings when a shirt is not quite enough.'],
+  [3,'Olive field jacket','field','Women',13900,8,17,'1544022613-e87ca75a784a','Four big pockets, a soft lined collar and room for a jumper underneath.'],
+  [4,'Quilted night bomber','bomber','Men',14800,5,14,'1548126032-079a0fb0099d','Padded and quilted, with sleeve zips. Wear it over a hoodie.'],
+  [5,'Fleece-collar denim','denim','Women',12400,7,15,'1543076447-215ad9ba6923','Washed denim with a thick fleece collar that turns up against the wind.'],
+  [6,'Raw indigo trucker','denim','Men',11900,12,20,'1611312449408-fcece27cdbb7','Unwashed indigo denim with a cord collar. It fades where you move.'],
+  [7,'Mountain shearling','leather','Women',32500,-5,7,'1608063615781-e2ef8c73d114','Suede outside, deep fleece inside. The one to pack for Murree.'],
+  [8,'Long black puffer','puffer','Men',21900,-5,6,'1605908502724-9093a79a1b39','High collar, deep hood and thick fill. Cut long enough to sit down in the cold.'],
+  [9,'Tan biker','leather','Men',26500,9,18,'1487222477894-8943e31ef7b2','The biker cut in soft brown leather, a little looser in the shoulder.'],
+  [10,'Camel wrap coat','coat','Women',19800,4,13,'1539533018447-63fcce2678e3','A long wool-blend coat that ties at the waist. No buttons to lose.'],
+  [11,'Taupe overcoat','coat','Men',22400,3,12,'1619603364904-c0498317e145','Three buttons, straight cut, knee length. Works over a suit or a roll-neck.'],
+  [12,'Canvas work jacket','field','Men',12900,9,18,'1525457136159-8878648a7ad0','Tough cotton canvas with a hood you can layer under. Gets better with dirt.'],
+  [13,'Faded blue denim','denim','Men',8900,16,24,'1516257984-b1b4d707412e','The easy one. Soft from the first wear and light enough for spring.'],
+  [14,'Two-tone zip jacket','field','Men',14200,10,18,'1507680434567-5739c80be1ac','Dark body, tan shoulders and a soft lining that shows at the cuff.'],
+  [15,'Oxblood zip coat','coat','Women',20900,2,11,'1483985988355-763728e1935b','A deep red wool-blend coat with a high collar and side zip.'],
+  [16,'Camel overcoat','coat','Men',21500,6,14,'1553143820-6bb68bc34679','Long, light and unlined at the front. Good with jeans.']
+].map(([id,name,kind,fit,price,low,high,img,text]) => ({id,name,kind,fit,price,low,high,img,text}));
+const KIND = {leather:'Leather',bomber:'Bombers',denim:'Denim',field:'Field jackets',puffer:'Puffers',coat:'Coats'};
+const SIZES = ['S','M','L','XL'];
+const $ = s => document.querySelector(s), rs = n => 'Rs ' + n.toLocaleString('en-PK');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem('lumina_' + k)) ?? d } catch { return d } };
+const put = (k, v) => { try { localStorage.setItem('lumina_' + k, JSON.stringify(v)) } catch {} };
+const byId = id => P.find(p => p.id === +id);
+let cart = get('cart', []).filter(l => byId(l.id)), saved = get('saved', []), orders = get('orders', []);
+const main = $('main');
 
-// ---------- PRODUCT DATA (12 base, extended to 50+ in shop) ----------
-const baseProducts = [
-  { id:1, title:'Classic Leather', brand:'LUMINA', category:'leather', price:189, oldPrice:249, rating:5, reviews:128, img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&auto=format&fit=crop&q=80', badge:'Sale', colors:['#000','#8B4513','#333'], sizes:['S','M','L','XL'] },
-  { id:2, title:'Bomber Jacket', brand:'LUMINA', category:'bomber', price:159, oldPrice:199, rating:4, reviews:95, img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&auto=format&fit=crop&q=80', badge:'Hot', colors:['#2c3e50','#8B0000'], sizes:['M','L','XL'] },
-  { id:3, title:'Denim Rider', brand:'LUMINA', category:'denim', price:139, oldPrice:179, rating:5, reviews:210, img:'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=400&auto=format&fit=crop&q=80', badge:'New', colors:['#1e3a8a','#000'], sizes:['S','M','L'] },
-  { id:4, title:'Hooded Puffer', brand:'LUMINA', category:'hooded', price:219, oldPrice:289, rating:4, reviews:76, img:'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&auto=format&fit=crop&q=80', badge:'Sale', colors:['#000','#4a4a4a'], sizes:['M','L','XL','XXL'] },
-  { id:5, title:'Winter Parka', brand:'LUMINA', category:'winter', price:259, oldPrice:329, rating:5, reviews:184, img:'https://images.unsplash.com/photo-1544022617-e1ca4a18e7f3?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1544022617-e1ca4a18e7f3?w=400&auto=format&fit=crop&q=80', badge:'Hot', colors:['#2d2d2d','#5d4e3b'], sizes:['L','XL','XXL'] },
-  { id:6, title:'Sports Tech', brand:'LUMINA', category:'sports', price:179, oldPrice:219, rating:4, reviews:63, img:'https://images.unsplash.com/photo-1556906781-9a412b0f1fa9?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1556906781-9a412b0f1fa9?w=400&auto=format&fit=crop&q=80', badge:'New', colors:['#e63946','#1d3557'], sizes:['S','M','L'] },
-  { id:7, title:'Leather Biker', brand:'LUMINA', category:'leather', price:199, oldPrice:269, rating:5, reviews:142, img:'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=400&auto=format&fit=crop&q=80', badge:'Sale', colors:['#000','#4a2c2c'], sizes:['M','L','XL'] },
-  { id:8, title:'Bomber Vintage', brand:'LUMINA', category:'bomber', price:169, oldPrice:209, rating:4, reviews:88, img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&auto=format&fit=crop&q=80', badge:'Hot', colors:['#2f3640','#8b6b4b'], sizes:['S','M','L','XL'] },
-  { id:9, title:'Denim Trucker', brand:'LUMINA', category:'denim', price:129, oldPrice:159, rating:5, reviews:201, img:'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=400&auto=format&fit=crop&q=80', badge:'New', colors:['#1a237e','#4e342e'], sizes:['M','L'] },
-  { id:10, title:'Hooded Down', brand:'LUMINA', category:'hooded', price:239, oldPrice:299, rating:4, reviews:67, img:'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&auto=format&fit=crop&q=80', badge:'Sale', colors:['#000','#6d4c41'], sizes:['L','XL','XXL'] },
-  { id:11, title:'Winter Expedition', brand:'LUMINA', category:'winter', price:279, oldPrice:349, rating:5, reviews:156, img:'https://images.unsplash.com/photo-1544022617-e1ca4a18e7f3?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1544022617-e1ca4a18e7f3?w=400&auto=format&fit=crop&q=80', badge:'Hot', colors:['#263238','#795548'], sizes:['XL','XXL'] },
-  { id:12, title:'Sports Windbreaker', brand:'LUMINA', category:'sports', price:149, oldPrice:189, rating:4, reviews:54, img:'https://images.unsplash.com/photo-1556906781-9a412b0f1fa9?w=400&auto=format&fit=crop', imgHover:'https://images.unsplash.com/photo-1556906781-9a412b0f1fa9?w=400&auto=format&fit=crop&q=80', badge:'New', colors:['#0d47a1','#b71c1c'], sizes:['S','M','L','XL'] }
-];
-
-let products = [...baseProducts];
-let extendedProducts = [];
-
-// Generate 50+ products by duplicating with variations
-function generateExtendedProducts() {
-  if (extendedProducts.length > 0) return;
-  const brands = ['LUMINA', 'Nova', 'Apex', 'Fusion', 'Pulse'];
-  const categories = ['leather', 'bomber', 'denim', 'hooded', 'winter', 'sports'];
-  const titles = ['Classic', 'Rider', 'Puffer', 'Parka', 'Tech', 'Biker', 'Vintage', 'Trucker', 'Down', 'Expedition', 'Windbreaker', 'Aviator', 'Racer', 'Tactical', 'Urban'];
-  for (let i = 0; i < 55; i++) {
-    const base = baseProducts[i % baseProducts.length];
-    const id = 100 + i;
-    const price = base.price + Math.floor(Math.random() * 30) - 10;
-    const oldPrice = price + Math.floor(Math.random() * 40) + 20;
-    const brand = brands[i % brands.length];
-    const title = titles[i % titles.length] + ' ' + (i % 3 === 0 ? 'Jacket' : '');
-    const category = categories[i % categories.length];
-    extendedProducts.push({
-      ...base,
-      id, title, brand, category,
-      price, oldPrice,
-      rating: 3 + Math.floor(Math.random() * 2),
-      reviews: 20 + Math.floor(Math.random() * 200),
-      img: `https://images.unsplash.com/photo-${1551028719 + i * 100}?w=400&auto=format&fit=crop`,
-      imgHover: `https://images.unsplash.com/photo-${1551028719 + i * 100}?w=400&auto=format&fit=crop&q=80`,
-      colors: ['#000', '#333', '#666'],
-      sizes: ['S','M','L','XL']
-    });
-  }
-  products = [...baseProducts, ...extendedProducts];
+function counts() {
+  $('#cartCount').textContent = cart.reduce((s, l) => s + l.qty, 0) || '';
+  $('#savedCount').textContent = saved.length || '';
 }
+let tt;
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2600) }
+const card = p => `<article class="card"><a href="product.html?id=${p.id}"><div class="pic"><img loading="lazy" src="${U(p.img)}" width="700" height="875" alt="${p.name}"></div>
+  <div class="row"><h3>${p.name}</h3><span>${rs(p.price)}</span></div><p class="muted">${p.fit}, ${p.low}° to ${p.high}°</p></a>
+  <button class="save" data-save="${p.id}" aria-pressed="${saved.includes(p.id)}" aria-label="Save ${p.name}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11z"/></svg></button></article>`;
+const empty = (h, t, link = 'shop.html', label = 'See all jackets') => `<div class="empty"><h2>${h}</h2><p>${t}</p><a class="btn" href="${link}">${label}</a></div>`;
+const total = () => { const sub = cart.reduce((s, l) => s + byId(l.id).price * l.qty, 0), ship = !sub || sub >= 15000 ? 0 : 300; return { sub, ship, all: sub + ship } };
+const sums = () => { const t = total(); return `<div><span>Jackets</span><span>${rs(t.sub)}</span></div><div><span>Delivery</span><span>${t.ship ? rs(t.ship) : 'Free'}</span></div><div class="tot"><span>Total</span><span>${rs(t.all)}</span></div>` };
 
-// ---------- CART & WISHLIST STATE ----------
-let cart = JSON.parse(localStorage.getItem('cart')) || [];
-let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
-let couponApplied = false;
-let currentPage = 1;
-const perPage = 12;
-
-// ---------- RENDER HELPERS ----------
-function renderProducts(arr, containerId) {
-  const grid = document.getElementById(containerId);
-  if (!grid) return;
-  grid.innerHTML = arr.map(p => `
-    <div class="product-card" data-id="${p.id}">
-      <div class="product-img">
-        <img src="${p.img}" alt="${p.title}">
-        <img src="${p.imgHover}" alt="${p.title} hover">
-        <span class="product-badge">${p.badge || 'New'}</span>
-      </div>
-      <h4>${p.title}</h4>
-      <p style="font-size:0.8rem;opacity:0.6;">${p.brand || 'LUMINA'}</p>
-      <div class="stars">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)} <span style="color:#999;font-size:0.7rem;">(${p.reviews || 0})</span></div>
-      <div class="product-price"><span>$${p.price}</span><span class="old-price">$${p.oldPrice}</span><span class="discount">-${Math.round((1-p.price/p.oldPrice)*100)}%</span></div>
-      <div class="color-dots">${p.colors.map(c => `<span class="color-dot" style="background:${c}"></span>`).join('')}</div>
-      <div style="font-size:0.75rem;opacity:0.6;">Sizes: ${p.sizes.join(', ')}</div>
-      <div class="product-actions">
-        <span><i class="far fa-heart" onclick="toggleWishlist(${p.id})" style="color:${wishlist.includes(p.id)?'#ff6b00':'#aaa'}"></i></span>
-        <span><i class="fas fa-shopping-bag" onclick="addToCart(${p.id})"></i></span>
-        <span><i class="far fa-eye" onclick="quickView(${p.id})"></i></span>
-        <span><a href="product.html?id=${p.id}" style="color:#ff6b00;font-size:0.8rem;">View</a></span>
-      </div>
-    </div>
-  `).join('');
-}
-
-// ---------- CART FUNCTIONS ----------
-function addToCart(id) {
-  const p = products.find(pr => pr.id === id);
-  if (!p) return;
-  const existing = cart.find(item => item.id === id);
-  if (existing) existing.qty++;
-  else cart.push({ id, qty: 1 });
-  updateCartUI();
-  showToast(`${p.title} added to cart!`);
-}
-
-function updateCartUI() {
-  const count = cart.reduce((s, i) => s + i.qty, 0);
-  document.querySelectorAll('#cartCount').forEach(el => el.textContent = count);
-  localStorage.setItem('cart', JSON.stringify(cart));
-}
-
-function toggleWishlist(id) {
-  const idx = wishlist.indexOf(id);
-  if (idx > -1) wishlist.splice(idx, 1);
-  else wishlist.push(id);
-  localStorage.setItem('wishlist', JSON.stringify(wishlist));
-  document.querySelectorAll('#wishlistCount').forEach(el => el.textContent = wishlist.length);
-  showToast(idx > -1 ? 'Removed from wishlist' : 'Added to wishlist');
-  // Re-render current view
-  if (document.getElementById('shopGrid')) renderShopPage();
-  if (document.getElementById('featuredGrid')) renderProducts(products.slice(0, 6), 'featuredGrid');
-  if (document.getElementById('wishlistGrid')) renderWishlistPage();
-}
-
-function updateWishlistUI() {
-  document.querySelectorAll('#wishlistCount').forEach(el => el.textContent = wishlist.length);
-}
-
-function showToast(msg) {
-  const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = msg;
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 2500);
-}
-
-// ---------- SHOP PAGE ----------
-function renderShopPage() {
-  const q = document.getElementById('searchInput')?.value?.toLowerCase() || '';
-  const cat = document.getElementById('categoryFilter')?.value || 'all';
-  const sort = document.getElementById('sortSelect')?.value || 'popular';
-  let filtered = products.filter(p => p.title.toLowerCase().includes(q) && (cat === 'all' || p.category === cat));
-  if (sort === 'low') filtered.sort((a, b) => a.price - b.price);
-  else if (sort === 'high') filtered.sort((a, b) => b.price - a.price);
-  const totalPages = Math.ceil(filtered.length / perPage);
-  if (currentPage > totalPages) currentPage = totalPages || 1;
-  const start = (currentPage - 1) * perPage;
-  const pageItems = filtered.slice(start, start + perPage);
-  renderProducts(pageItems, 'shopGrid');
-  // Pagination
-  const pageNums = document.getElementById('pageNumbers');
-  if (pageNums) {
-    let html = '';
-    for (let i = 1; i <= Math.min(totalPages, 5); i++) {
-      html += `<span onclick="goToPage(${i})" style="cursor:pointer;padding:8px 16px;border-radius:30px;background:${i===currentPage?'#ff6b00':'#eee'};color:${i===currentPage?'#fff':'#111'};">${i}</span>`;
-    }
-    pageNums.innerHTML = html;
-  }
-}
-
-function goToPage(p) { currentPage = p; renderShopPage(); window.scrollTo({top:0,behavior:'smooth'}); }
-function prevPage() { if (currentPage > 1) { currentPage--; renderShopPage(); } }
-function nextPage() { currentPage++; renderShopPage(); }
-function filterShop() { currentPage = 1; renderShopPage(); }
-
-// ---------- PRODUCT DETAIL ----------
-function loadProductDetail(id) {
-  const p = products.find(pr => pr.id === id);
-  if (!p) return;
-  document.getElementById('detailMainImg').src = p.img;
-  document.getElementById('detailTitle').textContent = p.title;
-  document.getElementById('detailStars').textContent = '★'.repeat(p.rating) + '☆'.repeat(5 - p.rating);
-  document.getElementById('detailPrice').textContent = `$${p.price}`;
-  document.getElementById('detailDesc').textContent = `Premium ${p.category} jacket. High quality materials.`;
-  document.getElementById('detailSizes').textContent = p.sizes.join(', ');
-  document.getElementById('detailColors').textContent = p.colors.join(', ');
-  // Related
-  const related = products.filter(pr => pr.category === p.category && pr.id !== p.id).slice(0, 4);
-  renderProducts(related, 'relatedGrid');
-}
-
-let detailProductId = null;
-function addToCartFromDetail() { const id = parseInt(new URLSearchParams(window.location.search).get('id')) || 1; addToCart(id); }
-function toggleWishlistFromDetail() { const id = parseInt(new URLSearchParams(window.location.search).get('id')) || 1; toggleWishlist(id); }
-
-// ---------- CART PAGE ----------
-function renderCartPage() {
-  const container = document.getElementById('cartPageItems');
-  if (!container) return;
-  if (cart.length === 0) { container.innerHTML = '<p>Your cart is empty.</p>'; return; }
-  let html = '';
-  let subtotal = 0;
-  cart.forEach((item, idx) => {
-    const p = products.find(pr => pr.id === item.id);
-    if (!p) return;
-    subtotal += p.price * item.qty;
-    html += `<div class="cart-item" style="display:flex;gap:16px;border-bottom:1px solid #eee;padding:12px 0;">
-      <img src="${p.img}" style="width:80px;height:80px;object-fit:cover;border-radius:16px;">
-      <div><h4>${p.title}</h4><p>$${p.price}</p>
-      <div><button onclick="changeQty(${idx},-1)">-</button> ${item.qty} <button onclick="changeQty(${idx},1)">+</button>
-      <button onclick="removeItem(${idx})" style="background:none;border:none;color:#e74c3c;"><i class="fas fa-trash"></i></button></div></div>
-    </div>`;
-  });
-  container.innerHTML = html;
-  const tax = subtotal * 0.1;
-  const shipping = subtotal > 0 ? 5 : 0;
-  let total = subtotal + tax + shipping;
-  if (couponApplied) total *= 0.9;
-  document.getElementById('cartPageSubtotal').textContent = subtotal.toFixed(2);
-  document.getElementById('cartPageTax').textContent = tax.toFixed(2);
-  document.getElementById('cartPageShipping').textContent = shipping.toFixed(2);
-  document.getElementById('cartPageTotal').textContent = total.toFixed(2);
-}
-
-function changeQty(idx, delta) {
-  cart[idx].qty += delta;
-  if (cart[idx].qty < 1) cart.splice(idx, 1);
-  updateCartUI();
-  renderCartPage();
-}
-
-function removeItem(idx) { cart.splice(idx, 1); updateCartUI(); renderCartPage(); }
-function clearCartPage() { cart = []; updateCartUI(); renderCartPage(); showToast('Cart cleared'); }
-function applyCouponPage() {
-  const code = document.getElementById('couponInputPage')?.value?.trim();
-  if (code?.toLowerCase() === 'winter10') { couponApplied = true; renderCartPage(); showToast('Coupon applied!'); }
-  else showToast('Invalid coupon');
-}
-
-// ---------- WISHLIST PAGE ----------
-function renderWishlistPage() {
-  const grid = document.getElementById('wishlistGrid');
-  if (!grid) return;
-  const items = products.filter(p => wishlist.includes(p.id));
-  renderProducts(items, 'wishlistGrid');
-}
-
-// ---------- CHECKOUT ----------
-function renderCheckoutSummary() {
-  const container = document.getElementById('checkoutSummary');
-  if (!container) return;
-  let subtotal = 0;
-  cart.forEach(item => {
-    const p = products.find(pr => pr.id === item.id);
-    if (p) subtotal += p.price * item.qty;
-  });
-  const total = subtotal * 1.1 + (subtotal > 0 ? 5 : 0);
-  container.innerHTML = cart.map(item => {
-    const p = products.find(pr => pr.id === item.id);
-    return p ? `<p>${p.title} x${item.qty} = $${(p.price * item.qty).toFixed(2)}</p>` : '';
-  }).join('');
-  document.getElementById('checkoutTotal').textContent = total.toFixed(2);
-}
-
-// ---------- MOBILE MENU ----------
-function toggleMobileMenu() {
-  document.getElementById('navLinks')?.classList.toggle('active');
-}
-
-// ---------- CATEGORIES, WHY, TESTIMONIALS, BRANDS ----------
-function renderCategories() {
-  const grid = document.getElementById('categoryGrid');
-  if (!grid) return;
-  const cats = ['Leather Jackets','Bomber Jackets','Denim Jackets','Hooded Jackets','Winter Jackets','Sports Jackets'];
-  grid.innerHTML = cats.map(c => `<div class="category-card"><i class="fas fa-tshirt"></i><h4>${c}</h4></div>`).join('');
-}
-
-function renderWhy() {
-  const grid = document.getElementById('whyGrid');
-  if (!grid) return;
-  const data = ['Free Shipping','Premium Quality','Easy Returns','Secure Payment','24/7 Support'];
-  grid.innerHTML = data.map(w => `<div class="why-card"><i class="fas fa-check-circle" style="font-size:2rem;color:#ff6b00"></i><h4>${w}</h4></div>`).join('');
-}
-
-function renderTestimonials() {
-  const container = document.getElementById('testimonialSlider');
-  if (!container) return;
-  const t = ['Amazing quality!','Best jacket I own.','Super fast shipping.','Love the design.','Will buy again.'];
-  container.innerHTML = t.map(text => `<div style="background:#fff;padding:20px 30px;border-radius:40px;box-shadow:0 8px 20px rgba(0,0,0,0.03);"><i class="fas fa-star" style="color:#f1c40f"></i><i class="fas fa-star" style="color:#f1c40f"></i><i class="fas fa-star" style="color:#f1c40f"></i><i class="fas fa-star" style="color:#f1c40f"></i><i class="fas fa-star" style="color:#f1c40f"></i><p>“${text}”</p></div>`).join('');
-}
-
-function renderBrands() {
-  const container = document.getElementById('brandSlider');
-  if (!container) return;
-  const brands = ['nike','zara','hm','thenorthface','adidas'];
-  container.innerHTML = brands.map(b => `<img src="https://img.icons8.com/color/96/000000/${b}.png" alt="${b}"/>`).join('');
-}
-
-// ---------- INIT ----------
-document.addEventListener('DOMContentLoaded', () => {
-  generateExtendedProducts();
-  updateCartUI();
-  updateWishlistUI();
-  // Dark mode toggle via double click on logo
-  document.querySelector('.logo')?.addEventListener('dblclick', () => {
-    document.body.classList.toggle('dark');
-  });
-  // FAQ accordion
-  document.querySelectorAll('.faq-item').forEach(el => {
-    el.addEventListener('click', () => el.classList.toggle('active'));
-  });
-  // Quick view modal (simple)
-  window.quickView = function(id) {
-    const p = products.find(pr => pr.id === id);
-    if (!p) return;
-    alert(`Quick View: ${p.title}\nPrice: $${p.price}\nBrand: ${p.brand}\nRating: ${p.rating}★\nSizes: ${p.sizes.join(', ')}`);
-  };
-});
+const pages = {
+  home() {
+    const out = $('#deg'), range = $('#temp'), box = $('#match'); let shown;
+    const pick = t => [...P].sort((a, b) => Math.abs((a.low + a.high) / 2 - t) - Math.abs((b.low + b.high) / 2 - t))[0];
+    const show = () => {
+      const t = +range.value, p = pick(t); out.textContent = t + '°';
+      document.querySelectorAll('[data-city]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.city === t));
+      if (p === shown) return; shown = p;
+      const old = box.querySelector('img:last-of-type'), img = new Image(); img.alt = p.name; img.src = U(p.img, 900);
+      box.innerHTML = `<a href="product.html?id=${p.id}"><strong>${p.name}</strong>${rs(p.price)}. Good from ${p.low}° to ${p.high}°</a>`;
+      if (old) box.prepend(old); // keep the last photo until the new one is ready
+      img.onload = () => { if (shown !== p) return; img.className = 'in'; box.querySelectorAll('img').forEach(i => i !== old && i.remove()); box.insertBefore(img, box.querySelector('a')); setTimeout(() => old?.remove(), 500) };
+    };
+    range.oninput = show;
+    document.querySelectorAll('[data-city]').forEach(b => b.onclick = () => { range.value = b.dataset.city; show() });
+    show();
+    $('#picks').innerHTML = [1, 7, 6, 10, 12, 8, 3, 9].map(i => card(byId(i))).join('');
+  },
+  shop() {
+    const q = new URLSearchParams(location.search), f = $('#filters');
+    f.kind.innerHTML = '<option value="">All types</option>' + Object.entries(KIND).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+    f.kind.value = KIND[q.get('kind')] ? q.get('kind') : '';
+    const draw = () => {
+      const t = f.q.value.trim().toLowerCase(), l = P.filter(p => (!f.kind.value || p.kind === f.kind.value) && (!f.fit.value || p.fit === f.fit.value) && (!t || (p.name + p.text + p.kind).toLowerCase().includes(t)));
+      if (f.sort.value) l.sort({ low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, warm: (a, b) => a.low - b.low }[f.sort.value]);
+      $('#n').textContent = l.length === 1 ? '1 jacket' : l.length + ' jackets';
+      $('#list').innerHTML = l.map(card).join(''); $('#none').hidden = !!l.length;
+    };
+    f.oninput = draw; f.onsubmit = e => e.preventDefault(); $('#clear').onclick = () => { f.reset(); f.kind.value = ''; draw() }; draw();
+  },
+  product() {
+    const p = byId(new URLSearchParams(location.search).get('id') || 1);
+    if (!p) return main.innerHTML = `<div class="wrap section">${empty('We could not find that jacket', 'The link may be old. Every jacket we have is in the shop.')}</div>`;
+    document.title = p.name + ' | LUMINA'; const x = t => (t + 5) / 30 * 100;
+    $('#p').innerHTML = `<img src="${U(p.img, 1200)}" width="1200" height="1500" alt="${p.name}"><form class="buy"><div><a class="muted" href="shop.html?kind=${p.kind}">${KIND[p.kind]}</a><h1 style="font-size:clamp(2.1rem,4vw,3.4rem);margin-top:.4rem">${p.name}</h1></div><p class="price">${rs(p.price)}</p><p>${p.text}</p>
+      <div><strong>Comfortable from ${p.low}° to ${p.high}°</strong><div class="warm"><i style="left:${x(p.low)}%;width:${x(p.high) - x(p.low)}%"></i></div><div class="ends muted"><span>-5°</span><span>25°</span></div></div>
+      <fieldset class="sizes"><legend>Size (${p.fit.toLowerCase()})</legend>${SIZES.map(s => `<label><input type="radio" name="size" value="${s}" ${s === 'M' ? 'checked' : ''}><span>${s}</span></label>`).join('')}</fieldset>
+      <button class="btn hot">Add to bag</button><button type="button" class="btn line" data-save="${p.id}" aria-pressed="${saved.includes(p.id)}" data-text>${saved.includes(p.id) ? 'Saved' : 'Save for later'}</button>
+      <p class="muted">Delivery is free above Rs 15,000. Pay cash when it arrives.</p></form>`;
+    $('#p form').onsubmit = e => { e.preventDefault(); const size = e.target.size.value, l = cart.find(l => l.id === p.id && l.size === size); l ? l.qty++ : cart.push({ id: p.id, size, qty: 1 }); put('cart', cart); counts(); toast(`${p.name}, size ${size}, is in your bag`) };
+    $('#more').innerHTML = P.filter(q => q !== p).sort((a, b) => (b.kind === p.kind) - (a.kind === p.kind) || Math.abs(a.low - p.low) - Math.abs(b.low - p.low)).slice(0, 4).map(card).join('');
+  },
+  cart() {
+    const draw = () => { put('cart', cart); counts();
+      $('#bag').innerHTML = !cart.length ? empty('Your bag is empty', 'Pick a jacket and it will wait for you here.') : `<div class="two"><div>${cart.map((l, i) => { const p = byId(l.id); return `<div class="item"><a href="product.html?id=${p.id}"><img src="${U(p.img, 300)}" alt="${p.name}"></a><div><h3>${p.name}</h3><p class="muted">Size ${l.size}</p><div class="qty"><button data-d="-1" data-i="${i}" aria-label="One less">−</button><output>${l.qty}</output><button data-d="1" data-i="${i}" aria-label="One more">+</button></div><button class="textbtn" data-x="${i}">Remove</button></div><strong>${rs(p.price * l.qty)}</strong></div>` }).join('')}</div><aside class="sum"><h2 style="font-size:1.4rem">Your order</h2>${sums()}<a class="btn hot" href="checkout.html">Go to checkout</a></aside></div>` };
+    $('#bag').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) cart.splice(b.dataset.x, 1); else if (b.dataset.d) { const l = cart[b.dataset.i]; l.qty += +b.dataset.d; if (l.qty < 1) cart.splice(b.dataset.i, 1) } draw() }; draw();
+  },
+  checkout() {
+    if (!cart.length) return $('#co').innerHTML = empty('There is nothing to check out', 'Add a jacket to your bag first.');
+    const u = get('user', {}); $('#sum').innerHTML = cart.map(l => `<div><span>${byId(l.id).name}, ${l.size} × ${l.qty}</span><span>${rs(byId(l.id).price * l.qty)}</span></div>`).join('') + sums();
+    const f = $('#order'); f.name.value = u.name || '';
+    f.onsubmit = e => { e.preventDefault(); const o = { no: 'LM-' + String(Date.now()).slice(-6), date: new Date().toISOString(), city: f.city.value, lines: cart, total: total().all }; orders.unshift(o); put('orders', orders); cart = []; put('cart', cart); counts();
+      $('#co').innerHTML = empty(`Order ${o.no} is saved`, 'This is a demo store, so nothing will be charged or delivered. You can see the order in your order list.', 'orders.html', 'See my orders'); scrollTo(0, 0) };
+  },
+  wishlist() { const draw = () => $('#saved').innerHTML = saved.length ? `<div class="grid">${saved.map(byId).filter(Boolean).map(card).join('')}</div>` : empty('Nothing saved yet', 'Tap the heart on any jacket to keep it here.'); draw(); addEventListener('saved', draw) },
+  orders() { $('#orders').innerHTML = orders.length ? orders.map(o => `<article class="order"><h3>${esc(o.no)}</h3><p class="muted">${new Date(o.date).toLocaleDateString('en-PK', { day: 'numeric', month: 'long', year: 'numeric' })}, ${esc(o.city)}</p><p>${o.lines.map(l => `${byId(l.id)?.name}, ${esc(l.size)} × ${l.qty}`).join('<br>')}</p><strong>${rs(o.total)}</strong></article>`).join('') : empty('No orders yet', 'When you check out, your orders are listed here.') },
+  profile() { const u = get('user', null); $('#me').innerHTML = u ? `<h1>Hello, ${esc(u.name)}</h1><p>You have ${orders.length} ${orders.length === 1 ? 'order' : 'orders'} and ${saved.length} saved ${saved.length === 1 ? 'jacket' : 'jackets'}.</p><p style="display:flex;gap:.7rem;flex-wrap:wrap"><a class="btn" href="orders.html">My orders</a><a class="btn line" href="wishlist.html">Saved jackets</a></p><button class="textbtn" id="out" style="justify-self:start">Sign out</button>` : empty('You are not signed in', 'Sign in to see your orders and saved jackets in one place.', 'login.html', 'Sign in'); if (u) $('#out').onclick = () => { localStorage.removeItem('lumina_user'); location.reload() } },
+  login() { $('#login').onsubmit = e => { e.preventDefault(); put('user', { name: e.target.name.value.trim() }); location.href = 'profile.html' } }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-save]'); if (!b) return; const id = +b.dataset.save, on = !saved.includes(id); saved = on ? [...saved, id] : saved.filter(i => i !== id); put('saved', saved); b.setAttribute('aria-pressed', on); if ('text' in b.dataset) b.textContent = on ? 'Saved' : 'Save for later'; counts(); toast(on ? 'Saved for later' : 'Removed from saved'); dispatchEvent(new Event('saved')) });
+$('#menu').onclick = e => { const o = $('header nav').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); e.currentTarget.textContent = o ? 'Close' : 'Menu' };
+counts(); pages[document.body.dataset.page]?.();

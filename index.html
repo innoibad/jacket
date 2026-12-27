@@ -1,110 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUMINA | Premium Jackets</title>
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMINA | Jackets picked by temperature</title>
+<meta name="description" content="Move the slider to your weather and see the right jacket. A demo clothing store by I Developer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2315180f'/><path d='M10 6v20h13v-5h-7V6z' fill='%23ff5a1f'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=900&q=75&auto=format&fit=crop">
 </head>
-<body>
-  <!-- ========== NAVBAR ========== -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <div class="logo"><a href="index.html">Ibad<span>.</span></a></div>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="shop.html">Shop</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-      </ul>
-      <div class="nav-icons">
-        <i class="fas fa-search"></i>
-        <a href="wishlist.html" class="icon-wrap"><i class="far fa-heart"></i><span class="count" id="wishlistCount">0</span></a>
-        <a href="cart.html" class="icon-wrap"><i class="fas fa-shopping-bag"></i><span class="count" id="cartCount">0</span></a>
-        <a href="profile.html"><i class="far fa-user"></i></a>
-        <span class="hamburger" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></span>
-      </div>
-    </div>
-  </header>
-
-  <!-- ========== HERO ========== -->
-  <section class="hero">
-    <div class="container hero-content">
-      <h1>Stay Warm,<br>Stay <span>Iconic</span></h1>
-      <p>Premium jackets crafted for the bold. Explore the new winter collection.</p>
-      <div class="hero-btns">
-        <a href="shop.html" class="btn-primary">Shop Now</a>
-        <a href="shop.html" class="btn-outline" style="border-color:#fff;color:#fff;">Explore Collection</a>
-      </div>
-      <div class="scroll-down"><i class="fas fa-chevron-down"></i></div>
-    </div>
-  </section>
-
-  <!-- ========== CATEGORIES ========== -->
-  <section class="container" style="margin-top:60px;">
-    <h2 class="section-title">Shop by Category</h2>
-    <div class="category-grid" id="categoryGrid"></div>
-  </section>
-
-  <!-- ========== FEATURED PRODUCTS (HOME) ========== -->
-  <section class="container" style="margin-top:60px;">
-    <h2 class="section-title">Featured Jackets</h2>
-    <div class="product-grid" id="featuredGrid"></div>
-    <div style="text-align:center;margin-top:40px;">
-      <a href="shop.html" class="btn-primary">View All Products</a>
-    </div>
-  </section>
-
-  <!-- ========== WHY CHOOSE US ========== -->
-  <section class="container" style="margin-top:80px;">
-    <h2 class="section-title">Why Choose Us</h2>
-    <div class="why-grid" id="whyGrid"></div>
-  </section>
-
-  <!-- ========== TESTIMONIALS ========== -->
-  <section class="container" style="margin-top:60px;">
-    <h2 class="section-title">What Our Customers Say</h2>
-    <div class="testimonial-slider" id="testimonialSlider"></div>
-  </section>
-
-  <!-- ========== BRANDS ========== -->
-  <section class="container" style="margin-top:60px;margin-bottom:60px;">
-    <h2 class="section-title">As Seen On</h2>
-    <div class="brand-slider" id="brandSlider"></div>
-  </section>
-
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div><h4>Company</h4><a href="about.html">About</a><a href="#">Careers</a></div>
-      <div><h4>Shop</h4><a href="shop.html">Men</a><a href="shop.html">Women</a><a href="shop.html">Winter</a></div>
-      <div><h4>Help</h4><a href="contact.html">Contact</a><a href="#">Returns</a><a href="faq.html">FAQ</a></div>
-      <div><h4>Policies</h4><a href="#">Privacy</a><a href="#">Terms</a></div>
-      <div><h4>Follow</h4><i class="fab fa-instagram"></i> <i class="fab fa-facebook"></i> <i class="fab fa-twitter"></i></div>
-    </div>
-    <div class="container" style="text-align:center;margin-top:40px;font-size:0.9rem;">© 2026 LUMINA. All rights reserved.</div>
-  </footer>
-
-  <!-- BACK TO TOP -->
-  <div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></div>
-
-  <script src="script.js"></script>
-  <script>
-    // Home page specific: show only first 6 as featured
-    const featured = products.slice(0, 6);
-    renderProducts(featured, 'featuredGrid');
-    renderCategories();
-    renderWhy();
-    renderTestimonials();
-    renderBrands();
-    updateCartUI();
-    updateWishlistUI();
-  </script>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">LUMINA</a><nav aria-label="Main"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="faq.html">Questions</a><a href="contact.html">Contact</a><a href="profile.html">Account</a></nav><div class="icons"><a href="wishlist.html">Saved<b id="savedCount"></b></a><a href="cart.html">Bag<b id="cartCount"></b></a><button id="menu" aria-expanded="false">Menu</button></div></div></header>
+<main id="main">
+<section class="cold"><div class="say"><h1>How cold is it where you are?</h1><p>Set the temperature and we will show you the jacket that suits it.</p>
+<div class="degree"><output id="deg" for="temp">8°</output><span>Celsius</span></div>
+<label><span style="position:absolute;clip-path:inset(50%)">Temperature</span><input type="range" id="temp" min="-5" max="22" value="8"></label>
+<div class="cities" role="group" aria-label="A usual January night in"><button data-city="13">Karachi</button><button data-city="8">Lahore</button><button data-city="4">Islamabad</button><button data-city="-1">Murree</button></div><p style="font-size:.92rem">City buttons use a usual January night.</p></div><div class="match" id="match" aria-live="polite"></div></section>
+<section class="wrap section"><div class="head"><h2>Most of winter, covered</h2><a class="btn line" href="shop.html">See all 16 jackets</a></div><div class="grid" id="picks"></div></section>
+<section class="wrap" style="padding-bottom:clamp(3rem,7vw,6rem)"><h2 style="margin-bottom:2rem">Shop by type</h2><div class="kinds"><a href="shop.html?kind=leather"><img loading="lazy" src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=1100&q=75&auto=format&fit=crop" alt=""><span>Leather</span></a><a href="shop.html?kind=denim"><img loading="lazy" src="https://images.unsplash.com/photo-1601333144130-8cbb312386b6?w=700&q=75&auto=format&fit=crop" alt=""><span>Denim</span></a><a href="shop.html?kind=coat"><img loading="lazy" src="https://images.unsplash.com/photo-1619603364904-c0498317e145?w=700&q=75&auto=format&fit=crop" alt=""><span>Coats</span></a><a href="shop.html?kind=puffer"><img loading="lazy" src="https://images.unsplash.com/photo-1605908502724-9093a79a1b39?w=700&q=75&auto=format&fit=crop" alt=""><span>Puffers</span></a><a href="shop.html?kind=bomber"><img loading="lazy" src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=700&q=75&auto=format&fit=crop" alt=""><span>Bombers</span></a></div></section>
+<section class="olive section"><div class="wrap facts"><h2>What you should know before you buy</h2><dl><div><dt>Delivery</dt><dd>Rs 300 anywhere in Pakistan, free above Rs 15,000.</dd></div><div><dt>Payment</dt><dd>Cash when the parcel reaches you.</dd></div><div><dt>Wrong size</dt><dd>Send it back within 14 days and we swap it.</dd></div><div><dt>Temperature range</dt><dd>Each jacket shows the weather it is comfortable in with a shirt underneath.</dd></div></dl></div></section>
+</main>
+<footer><div class="wrap"><div><p class="brand" style="color:#fff;margin-bottom:.8rem">LUMINA</p><p>A demo store designed and built by <a href="https://innoibad.github.io/">I Developer</a> in Karachi. Jackets and prices are samples, and no real order is placed. Photos from Unsplash.</p></div><nav aria-label="Footer"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="faq.html">Questions</a><a href="contact.html">Contact</a><a href="orders.html">My orders</a><a href="wishlist.html">Saved jackets</a></nav></div></footer>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
 </body>
 </html>
