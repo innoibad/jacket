@@ -1,5 +1,5 @@
 // LUMINA demo store. Everything is kept in this browser; no order is really placed.
-const U = (id, w = 700) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
+const U = (id, w = 480) => `https://images.unsplash.com/photo-${id}?w=${w}&q=60&auto=format&fit=crop`;
 // low/high: the temperatures (in °C) each jacket is comfortable in
 const P = [
   [1,'Black biker','leather','Men',24500,8,18,'1551028719-00167b16eac5','Full-grain leather with a belted hem and heavy zips. Stiff on day one, yours by month two.'],
@@ -50,7 +50,7 @@ const pages = {
       const t = +range.value, p = pick(t); out.textContent = t + '°';
       document.querySelectorAll('[data-city]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.city === t));
       if (p === shown) return; shown = p;
-      const old = box.querySelector('img:last-of-type'), img = new Image(); img.alt = p.name; img.src = U(p.img, 900);
+      const old = box.querySelector('img:last-of-type'), img = new Image(); img.alt = p.name; img.src = U(p.img, 640);
       box.innerHTML = `<a href="product.html?id=${p.id}"><strong>${p.name}</strong>${rs(p.price)}. Good from ${p.low}° to ${p.high}°</a>`;
       if (old) box.prepend(old); // keep the last photo until the new one is ready
       img.onload = () => { if (shown !== p) return; img.className = 'in'; box.querySelectorAll('img').forEach(i => i !== old && i.remove()); box.insertBefore(img, box.querySelector('a')); setTimeout(() => old?.remove(), 500) };
@@ -76,7 +76,7 @@ const pages = {
     const p = byId(new URLSearchParams(location.search).get('id') || 1);
     if (!p) return main.innerHTML = `<div class="wrap section">${empty('We could not find that jacket', 'The link may be old. Every jacket we have is in the shop.')}</div>`;
     document.title = p.name + ' | LUMINA'; const x = t => (t + 5) / 30 * 100;
-    $('#p').innerHTML = `<img src="${U(p.img, 1200)}" width="1200" height="1500" alt="${p.name}"><form class="buy"><div><a class="muted" href="shop.html?kind=${p.kind}">${KIND[p.kind]}</a><h1 style="font-size:clamp(2.1rem,4vw,3.4rem);margin-top:.4rem">${p.name}</h1></div><p class="price">${rs(p.price)}</p><p>${p.text}</p>
+    $('#p').innerHTML = `<img src="${U(p.img, 900)}" width="1200" height="1500" alt="${p.name}"><form class="buy"><div><a class="muted" href="shop.html?kind=${p.kind}">${KIND[p.kind]}</a><h1 style="font-size:clamp(2.1rem,4vw,3.4rem);margin-top:.4rem">${p.name}</h1></div><p class="price">${rs(p.price)}</p><p>${p.text}</p>
       <div><strong>Comfortable from ${p.low}° to ${p.high}°</strong><div class="warm"><i style="left:${x(p.low)}%;width:${x(p.high) - x(p.low)}%"></i></div><div class="ends muted"><span>-5°</span><span>25°</span></div></div>
       <fieldset class="sizes"><legend>Size (${p.fit.toLowerCase()})</legend>${SIZES.map(s => `<label><input type="radio" name="size" value="${s}" ${s === 'M' ? 'checked' : ''}><span>${s}</span></label>`).join('')}</fieldset>
       <button class="btn hot">Add to bag</button><button type="button" class="btn line" data-save="${p.id}" aria-pressed="${saved.includes(p.id)}" data-text>${saved.includes(p.id) ? 'Saved' : 'Save for later'}</button>
@@ -86,7 +86,7 @@ const pages = {
   },
   cart() {
     const draw = () => { put('cart', cart); counts();
-      $('#bag').innerHTML = !cart.length ? empty('Your bag is empty', 'Pick a jacket and it will wait for you here.') : `<div class="two"><div>${cart.map((l, i) => { const p = byId(l.id); return `<div class="item"><a href="product.html?id=${p.id}"><img src="${U(p.img, 300)}" alt="${p.name}"></a><div><h3>${p.name}</h3><p class="muted">Size ${l.size}</p><div class="qty"><button data-d="-1" data-i="${i}" aria-label="One less">−</button><output>${l.qty}</output><button data-d="1" data-i="${i}" aria-label="One more">+</button></div><button class="textbtn" data-x="${i}">Remove</button></div><strong>${rs(p.price * l.qty)}</strong></div>` }).join('')}</div><aside class="sum"><h2 style="font-size:1.4rem">Your order</h2>${sums()}<a class="btn hot" href="checkout.html">Go to checkout</a></aside></div>` };
+      $('#bag').innerHTML = !cart.length ? empty('Your bag is empty', 'Pick a jacket and it will wait for you here.') : `<div class="two"><div>${cart.map((l, i) => { const p = byId(l.id); return `<div class="item"><a href="product.html?id=${p.id}"><img src="${U(p.img, 240)}" alt="${p.name}"></a><div><h3>${p.name}</h3><p class="muted">Size ${l.size}</p><div class="qty"><button data-d="-1" data-i="${i}" aria-label="One less">−</button><output>${l.qty}</output><button data-d="1" data-i="${i}" aria-label="One more">+</button></div><button class="textbtn" data-x="${i}">Remove</button></div><strong>${rs(p.price * l.qty)}</strong></div>` }).join('')}</div><aside class="sum"><h2 style="font-size:1.4rem">Your order</h2>${sums()}<a class="btn hot" href="checkout.html">Go to checkout</a></aside></div>` };
     $('#bag').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) cart.splice(b.dataset.x, 1); else if (b.dataset.d) { const l = cart[b.dataset.i]; l.qty += +b.dataset.d; if (l.qty < 1) cart.splice(b.dataset.i, 1) } draw() }; draw();
   },
   checkout() {

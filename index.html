@@ -6,10 +6,9 @@
 <title>LUMINA | Jackets picked by temperature</title>
 <meta name="description" content="Move the slider to your weather and see the right jacket. A demo clothing store by I Developer.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2315180f'/><path d='M10 6v20h13v-5h-7V6z' fill='%23ff5a1f'/></svg>">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=900&q=75&auto=format&fit=crop">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=640&q=60&auto=format&fit=crop">
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -20,11 +19,12 @@
 <label><span style="position:absolute;clip-path:inset(50%)">Temperature</span><input type="range" id="temp" min="-5" max="22" value="8"></label>
 <div class="cities" role="group" aria-label="A usual January night in"><button data-city="13">Karachi</button><button data-city="8">Lahore</button><button data-city="4">Islamabad</button><button data-city="-1">Murree</button></div><p style="font-size:.92rem">City buttons use a usual January night.</p></div><div class="match" id="match" aria-live="polite"></div></section>
 <section class="wrap section"><div class="head"><h2>Most of winter, covered</h2><a class="btn line" href="shop.html">See all 16 jackets</a></div><div class="grid" id="picks"></div></section>
-<section class="wrap" style="padding-bottom:clamp(3rem,7vw,6rem)"><h2 style="margin-bottom:2rem">Shop by type</h2><div class="kinds"><a href="shop.html?kind=leather"><img loading="lazy" src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=1100&q=75&auto=format&fit=crop" alt=""><span>Leather</span></a><a href="shop.html?kind=denim"><img loading="lazy" src="https://images.unsplash.com/photo-1601333144130-8cbb312386b6?w=700&q=75&auto=format&fit=crop" alt=""><span>Denim</span></a><a href="shop.html?kind=coat"><img loading="lazy" src="https://images.unsplash.com/photo-1619603364904-c0498317e145?w=700&q=75&auto=format&fit=crop" alt=""><span>Coats</span></a><a href="shop.html?kind=puffer"><img loading="lazy" src="https://images.unsplash.com/photo-1605908502724-9093a79a1b39?w=700&q=75&auto=format&fit=crop" alt=""><span>Puffers</span></a><a href="shop.html?kind=bomber"><img loading="lazy" src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=700&q=75&auto=format&fit=crop" alt=""><span>Bombers</span></a></div></section>
+<section class="wrap" style="padding-bottom:clamp(3rem,7vw,6rem)"><h2 style="margin-bottom:2rem">Shop by type</h2><div class="kinds"><a href="shop.html?kind=leather"><img loading="lazy" src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=1100&q=60&auto=format&fit=crop" alt=""><span>Leather</span></a><a href="shop.html?kind=denim"><img loading="lazy" src="https://images.unsplash.com/photo-1601333144130-8cbb312386b6?w=700&q=60&auto=format&fit=crop" alt=""><span>Denim</span></a><a href="shop.html?kind=coat"><img loading="lazy" src="https://images.unsplash.com/photo-1619603364904-c0498317e145?w=700&q=60&auto=format&fit=crop" alt=""><span>Coats</span></a><a href="shop.html?kind=puffer"><img loading="lazy" src="https://images.unsplash.com/photo-1605908502724-9093a79a1b39?w=700&q=60&auto=format&fit=crop" alt=""><span>Puffers</span></a><a href="shop.html?kind=bomber"><img loading="lazy" src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=700&q=60&auto=format&fit=crop" alt=""><span>Bombers</span></a></div></section>
 <section class="olive section"><div class="wrap facts"><h2>What you should know before you buy</h2><dl><div><dt>Delivery</dt><dd>Rs 300 anywhere in Pakistan, free above Rs 15,000.</dd></div><div><dt>Payment</dt><dd>Cash when the parcel reaches you.</dd></div><div><dt>Wrong size</dt><dd>Send it back within 14 days and we swap it.</dd></div><div><dt>Temperature range</dt><dd>Each jacket shows the weather it is comfortable in with a shirt underneath.</dd></div></dl></div></section>
 </main>
 <footer><div class="wrap"><div><p class="brand" style="color:#fff;margin-bottom:.8rem">LUMINA</p><p>A demo store designed and built by <a href="https://innoibad.github.io/">I Developer</a> in Karachi. Jackets and prices are samples, and no real order is placed. Photos from Unsplash.</p></div><nav aria-label="Footer"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="faq.html">Questions</a><a href="contact.html">Contact</a><a href="orders.html">My orders</a><a href="wishlist.html">Saved jackets</a></nav></div></footer>
 <div id="toast" role="status"></div>
+<a class="back" href="https://innoibad.github.io/#lumina">Back to I Developer</a>
 <script src="script.js"></script>
 </body>
 </html>

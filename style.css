@@ -1,3 +1,4 @@
+@font-face { font-family: "Archivo"; src: url(font.woff2) format("woff2"); font-weight: 400 800; font-stretch: 100% 125%; font-display: swap; }
 :root{--fog:#e8ece6;--paper:#fff;--ink:#15180f;--olive:#38432f;--soft:#5d6655;--line:#c6cdc0;--lining:#ff5a1f;--deep:#b83404;--pad:clamp(1rem,4vw,4rem)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -131,3 +132,9 @@ footer nav a{text-decoration:none;padding:.35rem 0}footer nav a:hover{text-decor
  .facts dl div{grid-template-columns:1fr;gap:.2rem}.buy{position:static}.item{grid-template-columns:5rem 1fr}.item img{width:5rem;height:6.5rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.back{position:fixed;right:1rem;bottom:1rem;z-index:60;display:flex;align-items:center;min-height:2.9rem;padding:0 1.2rem 0 1rem;border-radius:99px;background:#15180f;color:#ffffff;font-weight:700;font-size:1rem;text-decoration:none;box-shadow:0 0 0 2px #ffffff}
+.back::before{content:"";width:.6rem;height:.6rem;border:solid;border-width:0 0 .16rem .16rem;rotate:45deg;margin-right:.55rem}
+.back:hover{text-decoration:underline}
+@media(max-width:700px){#toast{bottom:5rem!important}}
+@media print{.back{display:none!important}}

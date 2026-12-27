@@ -1,5 +1,5 @@
 // Writes every page with the same header and footer. Run: node build.js
-const fs = require('fs'), U = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
+const fs = require('fs'), U = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=60&auto=format&fit=crop`;
 const nav = [['shop.html', 'Shop'], ['about.html', 'About'], ['faq.html', 'Questions'], ['contact.html', 'Contact']];
 const page = (file, key, title, desc, main) => fs.writeFileSync(file, `<!DOCTYPE html>
 <html lang="en">
@@ -9,10 +9,9 @@ const page = (file, key, title, desc, main) => fs.writeFileSync(file, `<!DOCTYPE
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2315180f'/><path d='M10 6v20h13v-5h-7V6z' fill='%23ff5a1f'/></svg>">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-${key === 'home' ? `<link rel="preload" as="image" href="${U('1539533018447-63fcce2678e3', 900)}">\n` : ''}</head>
+${key === 'home' ? `<link rel="preload" as="image" href="${U('1539533018447-63fcce2678e3', 640)}">\n` : ''}</head>
 <body data-page="${key}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">LUMINA</a><nav aria-label="Main">${nav.map(([h, t]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a href="profile.html"${file === 'profile.html' ? ' aria-current="page"' : ''}>Account</a></nav><div class="icons"><a href="wishlist.html">Saved<b id="savedCount"></b></a><a href="cart.html">Bag<b id="cartCount"></b></a><button id="menu" aria-expanded="false">Menu</button></div></div></header>
@@ -21,6 +20,7 @@ ${main}
 </main>
 <footer><div class="wrap"><div><p class="brand" style="color:#fff;margin-bottom:.8rem">LUMINA</p><p>A demo store designed and built by <a href="https://innoibad.github.io/">I Developer</a> in Karachi. Jackets and prices are samples, and no real order is placed. Photos from Unsplash.</p></div><nav aria-label="Footer">${[...nav, ['orders.html', 'My orders'], ['wishlist.html', 'Saved jackets']].map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav></div></footer>
 <div id="toast" role="status"></div>
+<a class="back" href="https://innoibad.github.io/#lumina">Back to I Developer</a>
 <script src="script.js"></script>
 </body>
 </html>
